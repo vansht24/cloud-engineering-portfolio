@@ -1,11 +1,56 @@
-type Level = 'Hands-on' | 'Working knowledge' | 'Exploring'
-
-export const skillGroups: {title: string; levels: Partial<Record<Level, string[]>>}[] = [
-  { title: 'Cloud', levels: { 'Hands-on': ['AWS', 'EC2', 'ECR', 'EKS', 'CloudFront'], 'Working knowledge': ['IAM', 'S3', 'VPC', 'EBS'] } },
-  { title: 'DevOps & Infrastructure', levels: { 'Hands-on': ['Docker', 'Docker Compose', 'Nginx', 'Linux', 'Git', 'GitHub', 'Infrastructure deployment'], 'Exploring': ['Kubernetes', 'CI/CD fundamentals'] } },
-  { title: 'Languages', levels: { 'Hands-on': ['Python', 'C++', 'JavaScript', 'TypeScript', 'SQL'] } },
-  { title: 'Backend', levels: { 'Hands-on': ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Pydantic', 'JWT authentication', 'RBAC'], 'Working knowledge': ['MySQL'] } },
-  { title: 'Frontend', levels: { 'Hands-on': ['React', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite', 'TanStack Query', 'Zustand'] } },
-  { title: 'Testing', levels: { 'Hands-on': ['Pytest', 'Playwright'] } },
-  { title: 'Data & Information Retrieval', levels: { 'Hands-on': ['TF-IDF', 'BM25', 'Dense Retrieval', 'Query Expansion', 'RRF', 'Search Evaluation'], 'Working knowledge': ['Pandas'] } },
+import {
+  siDocker,
+  siExpress,
+  siFastapi,
+  siGit,
+  siKubernetes,
+  siNextdotjs,
+  siNginx,
+  siOllama,
+  siPostgresql,
+  siPydantic,
+  siPytest,
+  siPython,
+  siReact,
+  siSqlalchemy,
+  siTypescript,
+  siVite,
+} from 'simple-icons'
+export const skills = [
+  {
+    group: 'Cloud & deployment',
+    tools: ['AWS', siDocker, siKubernetes, siNginx, 'Docker Compose'],
+    use: 'For an earlier version of PantryPal, I pushed an ARM64 image to Amazon ECR and ran it on an EC2 worker in Amazon EKS. CloudFront served the app over HTTPS. The current demo runs locally with Docker Compose and Nginx.',
+    project: 'aws',
+  },
+  {
+    group: 'Backend & APIs',
+    tools: [siPython, siFastapi, siPydantic, siExpress],
+    use: 'I migrated PantryPal’s Express API to FastAPI. Pydantic validates requests before the checkout service checks stock and creates a bill.',
+    project: 'pantrypal',
+  },
+  {
+    group: 'Databases',
+    tools: [siPostgresql, siSqlalchemy, 'Alembic'],
+    use: 'PostgreSQL stores bills, stock movements and reservations. SQLAlchemy manages transactions and Alembic versions the schema.',
+    project: 'pantrypal',
+  },
+  {
+    group: 'Frontend',
+    tools: [siTypescript, siReact, siVite, siNextdotjs],
+    use: 'I use React with TypeScript and Vite for PantryPal’s inventory and point-of-sale screens. Next.js powers the paper upload and question interface.',
+    project: 'research-paper-assistant',
+  },
+  {
+    group: 'Testing & tooling',
+    tools: [siGit, siPytest, 'Playwright'],
+    use: 'I use Git for version control, pytest for API and concurrency tests, and Playwright to check browser workflows.',
+    project: 'pantrypal',
+  },
+  {
+    group: 'Search & retrieval',
+    tools: ['Sentence-Transformers', 'ChromaDB', siOllama, 'BM25'],
+    use: 'ResearchPaper Assistant retrieves passages from ChromaDB before sending them to Mistral through Ollama. For NFCorpus I compared BM25 with dense retrieval.',
+    project: 'nfcorpus',
+  },
 ]
