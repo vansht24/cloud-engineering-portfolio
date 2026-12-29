@@ -61,6 +61,6 @@ export function Architecture() {
   return <section className="architecture grid-surface" aria-label="PantryPal application architecture">
     <ol className="architecture-nodes">{architecture.map((node, i) => <li key={node.label}><button type="button" aria-pressed={index === i} onClick={() => setIndex(i)}><strong>{node.label}</strong><small>{node.caption}</small></button></li>)}</ol>
     <p className="architecture-detail" aria-live="polite">{architecture[index].detail}</p>
-    <div className="deployment-note"><span>Deployment experiments</span><span>Docker → ECR → EC2 / EKS · CloudFront explored for delivery</span></div>
+    <div className="deployment-note"><span>Container setup</span><span>Docker Compose · Nginx routes requests to the application</span></div>
   </section>
 }

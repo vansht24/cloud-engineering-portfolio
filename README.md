@@ -1,6 +1,6 @@
 # Vansh Tandon | Engineering portfolio
 
-I use this site to document the systems I build and the deployment work that goes with them. PantryPal is the main case study. The architecture diagram covers the application path, and the deployment timeline shows where the AWS experiments fit.
+I use this site to document the systems I build and the deployment work that goes with them. PantryPal is the main case study. The architecture diagram follows the React frontend through FastAPI to PostgreSQL, and the deployment timeline shows where the AWS experiments fit.
 
 ## Local setup
 
@@ -19,7 +19,7 @@ npm run typecheck
 npm run build
 ```
 
-The production build creates a static site in `out/`. Serve it locally with `python3 -m http.server 3000 --directory out`. Static hosts should use `404.html` for unknown routes.
+The production build generates the portfolio in `.next/`. Run `npx next start` after building to preview it locally.
 
 ## Structure
 
@@ -61,8 +61,8 @@ git push -u origin main
 ## Details to review before publishing
 
 - Confirm the GitHub, LinkedIn and email copied from the supplied résumé.
-- The site serves the original résumé, which includes a phone number. Review the PDF before publishing. To replace it, update the PDF in `public/resume/` or change the configured path.
-- Add repository links for PantryPal, Research Paper Assistant, Banking Grievance and the GAN research project if you want them public. Add a current PantryPal demo only after confirming which deployment it represents.
+- The site serves the updated résumé, which includes a phone number. Review the PDF before publishing. To replace it, update the PDF in `public/resume/` or change the configured path.
+- Add repository links for Research Paper Assistant, Banking Grievance and the GAN research project if you want them public. Add a current PantryPal demo only after confirming which deployment it represents.
 - Add individual proof URLs or public-safe certificate files for AWS Cloud Practitioner and Oracle OCI Foundations Associate if you want to show supporting documents. The training badges link to the supplied Credly URLs.
 - Evidence is still needed for AWS Academy Cloud Foundations, Red Hat System Administration I, and any additional Linux or database credentials. Add them to the gallery after confirming title, issuer and status.
 - Add a license if you want others to reuse the source under explicit terms.

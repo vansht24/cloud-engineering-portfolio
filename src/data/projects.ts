@@ -15,12 +15,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: 'PantryPal',
-    description: 'An inventory and food-expiration management platform for consumers and retailers, with QR-based tracking.',
-    label: 'Full-stack engineering / Cloud deployment',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express.js', 'Drizzle ORM', 'PostgreSQL', 'Neon', 'Docker', 'AWS'],
+    description: 'I built PantryPal to help shopkeepers track what’s on the shelf, spot items nearing expiry and bill customers at checkout.',
+    label: 'Full-stack engineering / Retail POS',
+    stack: ['React', 'TypeScript', 'Python 3.13', 'FastAPI', 'SQLAlchemy', 'PostgreSQL 16', 'Docker'],
     categories: ['Cloud', 'Backend', 'DevOps'],
+    repository: 'https://github.com/vansht24/qr-pantry-pro',
     caseStudy: '/projects/pantrypal/',
-    flow: ['React', 'Express API', 'Neon PostgreSQL'],
+    flow: ['React', 'FastAPI', 'PostgreSQL 16'],
   },
   {
     name: 'NFCorpus Medical Information Retrieval',
@@ -37,27 +38,29 @@ export const projects: Project[] = [
 ]
 
 export const architecture = [
-  { label: 'Client', caption: 'Browser', detail: 'Consumers and retailers access the appropriate inventory workflows through the browser.' },
-  { label: 'Frontend', caption: 'React · TypeScript', detail: 'The React interface presents inventory, expiry information and QR-linked workflows.' },
-  { label: 'Backend API', caption: 'Node.js · Express', detail: 'The API handles requests and uses Drizzle ORM to access the relational data layer.' },
-  { label: 'Database', caption: 'Neon PostgreSQL', detail: 'PostgreSQL is the managed data layer for the architecture shown here.' },
+  { label: 'Client', caption: 'Browser', detail: 'A cashier scans an item with the camera. If the shop loses its connection, the browser saves the bill in IndexedDB.' },
+  { label: 'Frontend', caption: 'React · TypeScript', detail: 'I use TanStack Query to fetch stock levels and Zustand to keep track of the items in the current bill.' },
+  { label: 'Backend API', caption: 'Python 3.13 · FastAPI', detail: 'Uvicorn runs the FastAPI app. Pydantic checks the data in each request, and the API checks what the signed-in user can do.' },
+  { label: 'Database', caption: 'PostgreSQL 16', detail: 'I use SQLAlchemy and psycopg to read and write records in PostgreSQL. Alembic tracks changes to the database tables.' },
 ]
 
 export const deployment = [
-  { stage: 'Development', status: 'Implemented', text: 'React frontend and Express backend with PostgreSQL.' },
-  { stage: 'Containerization', status: 'Implemented', text: 'Docker packaging for repeatable runtime experiments.' },
-  { stage: 'Registry', status: 'Experimented', text: 'Explored Amazon ECR for container image distribution.' },
-  { stage: 'Compute', status: 'Discontinued', text: 'EC2 and EKS were explored. Earlier AWS infrastructure was removed.' },
-  { stage: 'CDN', status: 'Experimented', text: 'Explored CloudFront for delivery during the AWS deployment journey.' },
+  { stage: 'Development', status: 'Implemented', text: 'I built the checkout screens in React and the API in FastAPI.' },
+  { stage: 'Containers', status: 'Implemented', text: 'Docker Compose starts the services. Nginx handles incoming requests.' },
+  { stage: 'Registry', status: 'Earlier version', text: 'I pushed the Docker images to Amazon ECR.' },
+  { stage: 'Compute', status: 'Discontinued', text: 'I tried EC2 and ran an earlier version of PantryPal on EKS.' },
+  { stage: 'CDN', status: 'Experimented', text: 'I tested CloudFront for serving the frontend.' },
 ]
 
 export const pantryNotes = [
-  ['Problem', 'Consumers need to track food before it expires, while retailers need to track quantities and batches across stock. PantryPal brings those inventory workflows together.'],
-  ['Product', 'The application organizes product inventory and expiry information for consumer and retailer workflows. Retail views account for stock quantities.'],
-  ['Frontend', 'React and TypeScript structure the interface, with Tailwind CSS used by the application for styling.'],
-  ['Backend', 'Node.js and Express provide the API boundary. Drizzle ORM connects the backend to PostgreSQL.'],
-  ['Data model', 'The workflows involve products, inventory quantities, expiry dates and batch-level concepts. The public diagram describes those relationships at the application level.'],
-  ['QR workflow', 'A product’s QR reference connects a scan to its inventory record. Batch codes were explored as a way to group units and track them together for retail workflows.'],
-  ['Technical challenges', 'The QR workflow has to connect product identity to the right inventory context. Deployment adds a separate set of concerns around packaging, image distribution, network access and database connectivity.'],
-  ['Lessons learned', 'A working local app is the start of a deployment. Packaging and infrastructure choices affect how easily you can run, diagnose and remove a system.'],
+  ['One scan for a whole batch', 'Say a shop gets 24 cartons of milk in one delivery. Staff can scan the batch’s QR code once to check the quantity and expiry date for all 24 cartons.'],
+  ['Stock and expiry', 'A shopkeeper can see how much stock came in, how much sold and what’s left. PantryPal blocks sales once a batch reaches the shop’s cutoff date.'],
+  ['At the checkout', 'The cashier scans each product to add it to the bill. PantryPal reads QR codes and barcodes with ZXing and generates an invoice after checkout.'],
+  ['Selling the last item', 'What if two cashiers try to sell the last carton of milk? PantryPal holds it for the first checkout so the second cashier can’t sell it too.'],
+  ['Interrupted payments', 'If checkout stops halfway through, the cashier can check whether the payment went through and pick up where they left off. The demo uses mock Razorpay payments.'],
+  ['Bills without internet', 'If the internet goes down, the cashier can keep billing customers. PantryPal saves the bills in the browser and sends them to the server when the connection returns.'],
+  ['Staff access', 'Each shop can only see its own records. A staff member’s role determines what they can change. I use JWTs to identify signed-in users.'],
+  ['Sales reports', 'Shopkeepers can compare sales across different dates. I used Recharts to plot the figures.'],
+  ['Building the interface', 'I used Tailwind CSS for the inventory and checkout screens and Vite to build the frontend.'],
+  ['Testing checkout', 'I use Pytest for the Python API and Playwright to test the steps a cashier takes in the browser.'],
 ]

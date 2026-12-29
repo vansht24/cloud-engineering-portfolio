@@ -32,8 +32,9 @@ export default function Home() {
           {architecture.map(node => <li key={node.label}><strong>{node.label}</strong><span>{node.caption}</span></li>)}
         </ol>
         <div className="preview-footer">
-          <span>Docker, ECR, EC2, EKS and CloudFront experiments</span>
+          <span>Docker Compose · Nginx</span>
           <Link className="text-link" href={pantryPal.caseStudy!}>Read the case study</Link>
+          <a className="text-link" href={pantryPal.repository}>View PantryPal on GitHub</a>
         </div>
       </article>
     </div></section>

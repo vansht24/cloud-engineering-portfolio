@@ -5,14 +5,14 @@ export const profile = {
   education: 'B.Tech in Computer Science and Engineering',
   university: 'Manipal University Jaipur',
   educationDates: '2023–2027 (expected)',
-  introduction: 'I’m a Computer Science engineering student at Manipal University Jaipur. My recent work includes an inventory app for consumers and retailers, AWS deployment experiments, and a medical search project.',
+  introduction: 'I’m a Computer Science engineering student at Manipal University Jaipur. My recent work includes PantryPal, a retail inventory and point-of-sale system, AWS deployment experiments, and a medical search project.',
   focus: [
     ['Cloud Infrastructure', 'Exploring how identity, networks, compute and storage come together on AWS.'],
     ['DevOps & Automation', 'Learning repeatable build, release and deployment workflows.'],
     ['Backend Engineering', 'Designing APIs and data models around real application workflows.'],
     ['Containers & Orchestration', 'Packaging applications in Docker and experimenting with Kubernetes.'],
   ],
-  snapshot: ['AWS', 'Docker', 'Kubernetes', 'Linux', 'Python', 'C++', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Git'],
+  snapshot: ['AWS', 'Docker', 'Kubernetes', 'Linux', 'Python', 'C++', 'TypeScript', 'React', 'FastAPI', 'PostgreSQL', 'Git'],
   story: [
     'Building web applications made me curious about what happens after the code leaves my laptop. At Manipal University Jaipur, I study computer science and use projects to explore the operating systems, networks and services behind software.',
     'PantryPal gave me a concrete reason to work through container builds, registries and cloud compute. Those experiments made Linux, networking and automation feel like parts of the same problem.',
