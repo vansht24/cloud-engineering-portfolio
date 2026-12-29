@@ -1,6 +1,6 @@
 # Vansh Tandon | Engineering portfolio
 
-I use this site to document the systems I build and the deployment work that goes with them. PantryPal is the main case study. The architecture diagram follows the React frontend through FastAPI to PostgreSQL, and the deployment timeline shows where the AWS experiments fit.
+I use this site to document the systems I build and the deployment work that goes with them. PantryPal is the main case study. The case study follows a checkout request and explains how stock reservations work.
 
 ## Local setup
 
@@ -26,43 +26,32 @@ The production build generates the portfolio in `.next/`. Run `npx next start` a
 | Location | Purpose |
 | --- | --- |
 | `src/app` | App Router layouts, pages, metadata, sitemap and robots rules |
-| `src/components` | Navigation, project and credential filters, terminal and architecture explorer |
+| `src/components` | Navigation, theme switch, project list and contact links |
 | `src/data/profile.ts` | Public bio, education, contact links and résumé path |
-| `src/data/projects.ts` | Project cards, optional repository links, diagrams and deployment notes |
-| `src/data/certifications.ts` | Credentials, optional proof URLs and the private-to-the-UI verification queue |
+| `src/data/projects.ts` | Case studies and source links |
+| `src/data/certifications.ts` | Certificate records and badge URLs |
 | `src/data/skills.ts` | Editable qualitative skill groups |
-| `public` | Public résumé, favicon and Open Graph artwork |
+| `public` | Résumé, masked certificate previews, favicon and Open Graph artwork |
 
 The site uses Next.js App Router, React, TypeScript and component-oriented CSS. Each route is pre-rendered. Client components handle the interactive controls. The contact page opens the visitor’s email app using a mailto link.
 
-## Screenshots
+## Review
 
-The home page opens with the PantryPal architecture and includes a terminal viewer farther down. The case study uses selectable architecture nodes and a deployment timeline. Capture updated desktop and mobile screenshots after changing the site’s presentation.
-
-## Publishing to GitHub
-
-Create an empty GitHub repository, then use the commands below from the source directory. Replace `YOUR_REPOSITORY_URL` with the remote GitHub provides.
-
-```sh
-git init -b main
-git add .
-git commit -m "Build cloud engineering portfolio"
-git remote add origin YOUR_REPOSITORY_URL
-git push -u origin main
-```
+Check mobile and desktop in light and dark mode.
 
 ## Deploying to Vercel
 
-1. Import the GitHub repository in Vercel and use the Next.js framework preset.
-2. Set `SITE_URL` to the final HTTPS origin in the production environment. It activates the sitemap, crawl permissions and Open Graph image URL.
-3. Deploy. If you add or change the production domain after the first deploy, update `SITE_URL` and redeploy.
-4. Check the home page, project case study, résumé PDF and 404 at the deployed origin.
+The existing Vercel project is connected to [vansht24/cloud-engineering-portfolio](https://github.com/vansht24/cloud-engineering-portfolio). The production branch is `main`.
 
-## Details to review before publishing
+1. Push a feature branch and open a pull request against `main`.
+2. Review the Vercel preview. Check the homepage, credentials, case studies and résumé.
+3. Keep `SITE_URL=https://cloud-engineering-portfolio.vercel.app` in Production for the sitemap, robots rules and social image.
+4. Merge the pull request to deploy to [the existing domain](https://cloud-engineering-portfolio.vercel.app/). Check the Vercel deployment status before sharing the link.
 
-- Confirm the GitHub, LinkedIn and email copied from the supplied résumé.
-- The site serves the updated résumé, which includes a phone number. Review the PDF before publishing. To replace it, update the PDF in `public/resume/` or change the configured path.
-- Add repository links for Research Paper Assistant, Banking Grievance and the GAN research project if you want them public. Add a current PantryPal demo only after confirming which deployment it represents.
-- Add individual proof URLs or public-safe certificate files for AWS Cloud Practitioner and Oracle OCI Foundations Associate if you want to show supporting documents. The training badges link to the supplied Credly URLs.
-- Evidence is still needed for AWS Academy Cloud Foundations, Red Hat System Administration I, and any additional Linux or database credentials. Add them to the gallery after confirming title, issuer and status.
-- Add a license if you want others to reuse the source under explicit terms.
+## Content maintenance
+
+- The résumé at `/resume/vansh-tandon.pdf` includes a phone number. Review it before publishing.
+- The homepage links to selected source files on GitHub. Check those paths when reorganizing project repositories.
+- The PantryPal screenshots show demo data. The earlier AWS deployment is documented separately from the current Compose build. The NFCorpus comparison chart comes from `vansht24/nf-corpus/results/graphs/metric_comparison.png`. Other previews are illustrations.
+- AWS and Oracle preview identifiers are masked. AWS Academy and Red Hat training links open Credly.
+- Use Control+K or Command+K to search commands. The theme follows the operating system until a choice is saved.
