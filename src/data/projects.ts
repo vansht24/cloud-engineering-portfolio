@@ -1,66 +1,132 @@
-export const categories = ['Cloud', 'Backend', 'DevOps', 'Information Retrieval', 'Research'] as const
-type Category = typeof categories[number]
-
-export type Project = {
-  name: string
-  description: string
-  label: string
-  stack: string[]
-  categories: Category[]
-  repository?: string
-  caseStudy?: string
-  flow?: string[]
-}
-
-export const projects: Project[] = [
+export const projects = [
   {
+    slug: 'pantrypal',
     name: 'PantryPal',
-    description: 'I built PantryPal to help shopkeepers track what’s on the shelf, spot items nearing expiry and bill customers at checkout.',
-    label: 'Full-stack engineering / Retail POS',
-    stack: ['React', 'TypeScript', 'Python 3.13', 'FastAPI', 'SQLAlchemy', 'PostgreSQL 16', 'Docker'],
-    categories: ['Cloud', 'Backend', 'DevOps'],
-    repository: 'https://github.com/vansht24/qr-pantry-pro',
-    caseStudy: '/projects/pantrypal/',
-    flow: ['React', 'FastAPI', 'PostgreSQL 16'],
+    field: 'Retail software',
+    repo: 'qr-pantry-pro',
+    stack: 'React, TypeScript, FastAPI, PostgreSQL, Docker Compose, Nginx',
+    summary: 'Inventory, expiry dates and checkout for a shop with more than one till.',
+    sections: [],
   },
   {
-    name: 'NFCorpus Medical Information Retrieval',
-    description: 'An exploration of medical search. Expand the query, rank documents with sparse and dense retrieval, fuse the ranked lists with RRF, and evaluate the resulting rankings.',
-    label: 'Search and ranking',
-    stack: ['TF-IDF', 'BM25', 'Dense Retrieval', 'Query Expansion', 'RRF', 'Retrieval Evaluation'],
-    categories: ['Information Retrieval', 'Research'],
-    repository: 'https://github.com/vansht24/nf-corpus',
-    flow: ['Query expansion', 'Sparse + dense ranking', 'Rank fusion', 'Evaluation'],
+    slug: 'aws',
+    name: 'PantryPal on AWS',
+    field: 'Cloud infrastructure',
+    stack: 'Docker, Amazon ECR, EKS, EC2, Kubernetes, CloudFront',
+    summary: 'How an earlier version of PantryPal went from a Docker image to an HTTPS endpoint.',
+    sections: [
+      [
+        'Two versions of the same project',
+        'For my Cloud Automation Tools coursework, I deployed the React and Express version of PantryPal. The current repository uses FastAPI. I run that version locally with Docker Compose.',
+      ],
+      [
+        'Matching the image to the machine',
+        'The EKS cluster used an ARM-based EC2 worker. I built a Linux ARM64 image and pushed it to a private ECR repository. Kubernetes pulled the image into a pod. A Deployment managed the pod and a Service exposed it through a load balancer.',
+      ],
+      [
+        'A successful request and a blank screen',
+        'The page returned HTTP 200. I could fetch the scripts and styles with curl, but Chrome couldn’t load them. The response header contained upgrade-insecure-requests. Chrome was trying HTTPS against a load balancer that only listened on HTTP.',
+      ],
+      [
+        'Where HTTPS belongs',
+        'I put CloudFront in front of the load balancer. The browser could now fetch the page and its assets over HTTPS. CloudFront forwarded requests to the HTTP origin, so the fix didn’t require rebuilding the image.',
+      ],
+      [
+        'What this deployment showed me',
+        'The browser connection and the origin connection are separate. If I were running this beyond a class exercise, I’d secure the origin connection too.',
+      ],
+    ],
   },
-  { name: 'Research Paper Assistant', description: 'A research assistance application for working with academic papers. The entry covers the confirmed stack.', label: 'Research tooling', stack: ['Python', 'FastAPI', 'Next.js'], categories: ['Backend', 'Research'] },
-  { name: 'Banking Grievance and Awareness System', description: 'A grievance awareness project with a complaint portal, ticket lifecycle and an administration dashboard.', label: 'Backend application', stack: ['Node.js', 'MongoDB', 'REST APIs'], categories: ['Backend'] },
-  { name: 'GAN-based Fraudulent Transaction Detection', description: 'Academic exploration of generative adversarial networks for fraudulent transaction detection.', label: 'Academic research', stack: ['Generative adversarial networks'], categories: ['Research'] },
-]
-
-export const architecture = [
-  { label: 'Client', caption: 'Browser', detail: 'A cashier scans an item with the camera. If the shop loses its connection, the browser saves the bill in IndexedDB.' },
-  { label: 'Frontend', caption: 'React · TypeScript', detail: 'I use TanStack Query to fetch stock levels and Zustand to keep track of the items in the current bill.' },
-  { label: 'Backend API', caption: 'Python 3.13 · FastAPI', detail: 'Uvicorn runs the FastAPI app. Pydantic checks the data in each request, and the API checks what the signed-in user can do.' },
-  { label: 'Database', caption: 'PostgreSQL 16', detail: 'I use SQLAlchemy and psycopg to read and write records in PostgreSQL. Alembic tracks changes to the database tables.' },
-]
-
-export const deployment = [
-  { stage: 'Development', status: 'Implemented', text: 'I built the checkout screens in React and the API in FastAPI.' },
-  { stage: 'Containers', status: 'Implemented', text: 'Docker Compose starts the services. Nginx handles incoming requests.' },
-  { stage: 'Registry', status: 'Earlier version', text: 'I pushed the Docker images to Amazon ECR.' },
-  { stage: 'Compute', status: 'Discontinued', text: 'I tried EC2 and ran an earlier version of PantryPal on EKS.' },
-  { stage: 'CDN', status: 'Experimented', text: 'I tested CloudFront for serving the frontend.' },
-]
-
-export const pantryNotes = [
-  ['One scan for a whole batch', 'Say a shop gets 24 cartons of milk in one delivery. Staff can scan the batch’s QR code once to check the quantity and expiry date for all 24 cartons.'],
-  ['Stock and expiry', 'A shopkeeper can see how much stock came in, how much sold and what’s left. PantryPal blocks sales once a batch reaches the shop’s cutoff date.'],
-  ['At the checkout', 'The cashier scans each product to add it to the bill. PantryPal reads QR codes and barcodes with ZXing and generates an invoice after checkout.'],
-  ['Selling the last item', 'What if two cashiers try to sell the last carton of milk? PantryPal holds it for the first checkout so the second cashier can’t sell it too.'],
-  ['Interrupted payments', 'If checkout stops halfway through, the cashier can check whether the payment went through and pick up where they left off. The demo uses mock Razorpay payments.'],
-  ['Bills without internet', 'If the internet goes down, the cashier can keep billing customers. PantryPal saves the bills in the browser and sends them to the server when the connection returns.'],
-  ['Staff access', 'Each shop can only see its own records. A staff member’s role determines what they can change. I use JWTs to identify signed-in users.'],
-  ['Sales reports', 'Shopkeepers can compare sales across different dates. I used Recharts to plot the figures.'],
-  ['Building the interface', 'I used Tailwind CSS for the inventory and checkout screens and Vite to build the frontend.'],
-  ['Testing checkout', 'I use Pytest for the Python API and Playwright to test the steps a cashier takes in the browser.'],
+  {
+    slug: 'research-paper-assistant',
+    name: 'ResearchPaper Assistant',
+    field: 'Document retrieval',
+    repo: 'ResearchPaper_Assistant',
+    stack: 'Next.js, FastAPI, Sentence-Transformers, ChromaDB, Ollama',
+    summary: 'Upload an academic paper and ask questions about it using a local language model.',
+    sections: [
+      [
+        'From PDF to passages',
+        'A reader uploads a PDF in Next.js. The Python backend extracts the text, splits it into passages and uses Sentence-Transformers to turn those passages into vectors. ChromaDB stores them for search.',
+      ],
+      [
+        'What gets sent to the model',
+        'FastAPI takes a question and searches for passages with similar embeddings. Those passages give Mistral, running locally through Ollama, context for its answer.',
+      ],
+      [
+        'Where to check an answer',
+        'A fluent answer can still miss a qualification from the paper. The first thing I’d inspect is the retrieved text. If the relevant paragraph is missing, rewriting the prompt won’t bring it back.',
+      ],
+    ],
+  },
+  {
+    slug: 'banking',
+    name: 'Banking Grievance and Awareness System',
+    field: 'Public information',
+    repo: 'bank_awareness_project',
+    stack: 'React, TypeScript, Express, Google Cloud Translation',
+    summary: 'A directory, circulars and email templates for people writing to their bank.',
+    sections: [
+      [
+        'Starting with the issue',
+        'Someone writing to a bank needs to know which issue applies, where to send a message and what to include. The guide groups common issues and circulars so readers can look up the relevant information.',
+      ],
+      [
+        'Writing to the bank',
+        'Readers can find the bank in the directory and use a complaint email template as a starting point. The published project covers guidance and drafting. The reader sends the email separately.',
+      ],
+      [
+        'Language support',
+        'The React and TypeScript client uses an Express route for translation. That keeps the Google Cloud Translation integration on the server.',
+      ],
+    ],
+  },
+  {
+    slug: 'nfcorpus',
+    name: 'Medical search on NFCorpus',
+    field: 'Information retrieval',
+    repo: 'nf-corpus',
+    stack: 'Python, Sentence-Transformers, Streamlit, BM25',
+    summary: 'Comparing keyword and semantic search across 3,633 medical documents.',
+    sections: [
+      [
+        'Two ways to find a document',
+        'BM25 rewards matching words. Dense retrieval uses embeddings, so a passage can rank highly even when its wording differs from the query. I combined their rankings with reciprocal rank fusion.',
+      ],
+      [
+        'Why use rank?',
+        'The raw scores come from different calculations. Reciprocal rank fusion works with each document’s position in the two lists, so I didn’t have to make their scores comparable.',
+      ],
+      [
+        'What I measured',
+        'On 323 NFCorpus test queries, BM25 plus dense retrieval with reciprocal rank fusion scored 0.3518 nDCG@10 without query expansion. With expansion the same pairing scored 0.3445. The extra terms hurt this run.',
+      ],
+    ],
+  },
+  {
+    slug: 'fraud-detection',
+    name: 'GANs for fraudulent transaction detection',
+    field: 'Academic research',
+    stack: 'Generative adversarial networks, graph learning, temporal modelling',
+    summary:
+      'A research study on learning from rare fraud examples without pooling banks’ raw transactions.',
+    sections: [
+      [
+        'When the examples are scarce',
+        'Fraudulent payments account for a small share of transactions. A model that calls every payment legitimate can look accurate while missing every fraud case.',
+      ],
+      [
+        'The approach I studied',
+        'The academic project explores generating synthetic examples of the minority class with a GAN. It also considers the links between users and merchants, and how those relationships change over time.',
+      ],
+      [
+        'A simulated banking setting',
+        'The study splits a dataset to represent separate banks. The federated approach shares model updates while keeping records local to each partition. This is a research exercise with simulated institutions.',
+      ],
+      [
+        'How to judge the result',
+        'Recall asks how much fraud the model catches. Precision asks how many alerts turn out to be fraud. Looking at both makes the cost of false alarms visible.',
+      ],
+    ],
+  },
 ]

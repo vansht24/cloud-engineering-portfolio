@@ -1,14 +1,57 @@
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { ArrowDownToLine, ArrowUpRight } from 'lucide-react'
+import { profile } from '@/data/profile'
+import { projects } from '@/data/projects'
+import { Preview } from './preview'
 
-export function PageTitle({label, title, children}: {label: string; title: string; children: ReactNode}) {
-  return <header className="page-title"><p className="eyebrow">{label}</p><h1>{title}</h1><p>{children}</p></header>
+export function Resume() {
+  return (
+    <a className="btn primary" href={profile.resume} aria-label="Download résumé (PDF)" download>
+      Résumé <ArrowDownToLine />
+    </a>
+  )
 }
-
-export function Tags({items}: {items: string[]}) {
-  return <ul className="tags" aria-label="Technologies and topics">{items.map(item => <li key={item}>{item}</li>)}</ul>
+export function ProfileLinks() {
+  return (
+    <div className="actions">
+      <Resume />
+      <a href={profile.github}>
+        GitHub <ArrowUpRight />
+      </a>
+      <a href={profile.linkedin}>
+        LinkedIn <ArrowUpRight />
+      </a>
+    </div>
+  )
 }
-
-export function ContactCallout() {
-  return <section className="callout"><div><p className="eyebrow">Contact</p><h2>Let’s talk engineering.</h2></div><Link className="button primary" href="/contact/">Let’s connect</Link></section>
+export function ProjectList({ all = false }: { all?: boolean }) {
+  const Heading = all ? 'h2' : 'h3'
+  return (
+    <div className="portfolio">
+      {projects.slice(0, all ? 6 : 4).map(({ slug, name, summary, field }, i) => (
+        <Link href={'/projects/' + slug + '/'} key={slug}>
+          <Preview slug={slug} />
+          <div className="legend">
+            0{i + 1} &nbsp; / &nbsp; {field}
+          </div>
+          <Heading>
+            {name}
+            <ArrowUpRight />
+          </Heading>
+          <p>{summary}</p>
+        </Link>
+      ))}
+    </div>
+  )
+}
+export function ContactLine() {
+  return (
+    <div className="contact">
+      <p>I’m open to internships in cloud engineering and backend development.</p>
+      <a className="email" href={'mailto:' + profile.email}>
+        {profile.email} <ArrowUpRight />
+      </a>
+      <ProfileLinks />
+    </div>
+  )
 }

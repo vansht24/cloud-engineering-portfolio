@@ -1,11 +1,22 @@
-type Level = 'Hands-on' | 'Working knowledge' | 'Exploring'
-
-export const skillGroups: {title: string; levels: Partial<Record<Level, string[]>>}[] = [
-  { title: 'Cloud', levels: { 'Hands-on': ['AWS', 'EC2', 'ECR', 'EKS', 'CloudFront'], 'Working knowledge': ['IAM', 'S3', 'VPC', 'EBS'] } },
-  { title: 'DevOps & Infrastructure', levels: { 'Hands-on': ['Docker', 'Docker Compose', 'Nginx', 'Linux', 'Git', 'GitHub', 'Infrastructure deployment'], 'Exploring': ['Kubernetes', 'CI/CD fundamentals'] } },
-  { title: 'Languages', levels: { 'Hands-on': ['Python', 'C++', 'JavaScript', 'TypeScript', 'SQL'] } },
-  { title: 'Backend', levels: { 'Hands-on': ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Pydantic', 'JWT authentication', 'RBAC'], 'Working knowledge': ['MySQL'] } },
-  { title: 'Frontend', levels: { 'Hands-on': ['React', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite', 'TanStack Query', 'Zustand'] } },
-  { title: 'Testing', levels: { 'Hands-on': ['Pytest', 'Playwright'] } },
-  { title: 'Data & Information Retrieval', levels: { 'Hands-on': ['TF-IDF', 'BM25', 'Dense Retrieval', 'Query Expansion', 'RRF', 'Search Evaluation'], 'Working knowledge': ['Pandas'] } },
+export const skills = [
+  [
+    'Cloud infrastructure',
+    'I deployed an earlier PantryPal build on EKS with an EC2 worker, stored the image in ECR and served the app through CloudFront.',
+  ],
+  [
+    'Backend and data',
+    'I use FastAPI and Pydantic for Python APIs, SQLAlchemy for PostgreSQL queries and Alembic for schema migrations.',
+  ],
+  [
+    'Delivery and testing',
+    'I run PantryPal with Docker Compose and Nginx. I use pytest for backend checks and Playwright for browser tests.',
+  ],
+  [
+    'Web applications',
+    'I build interfaces with React and TypeScript. ResearchPaper Assistant and this portfolio use Next.js.',
+  ],
+  [
+    'Information retrieval',
+    'I’ve worked with BM25, Sentence-Transformers and reciprocal rank fusion for medical search, and ChromaDB for searching uploaded papers.',
+  ],
 ]

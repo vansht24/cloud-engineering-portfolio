@@ -1,13 +1,33 @@
-import { ContactCallout, PageTitle } from '@/components/ui'
-import { profile } from '@/data/profile'
-import { credentials } from '@/data/certifications'
-
-export const metadata = {title: 'About', description: 'Vansh Tandon’s engineering journey at Manipal University Jaipur and path toward cloud architecture.'}
-
+import { Background, Skills } from '@/components/background'
+import { ProfileLinks } from '@/components/ui'
+export const metadata = {
+  title: 'About',
+  description:
+    'Vansh Tandon’s studies at Manipal University Jaipur, cloud coursework and research.',
+}
 export default function About() {
-  return <div className="shell inner"><PageTitle label={profile.name} title="About me">From application development to the systems that run it.</PageTitle>
-    <div className="about-grid"><section className="prose" aria-label="Engineering story">{profile.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>
-    <section className="panel"><h2>Timeline</h2><ol className="timeline"><li><span className="eyebrow">{profile.educationDates}</span><p>{profile.education}<br/>{profile.university}</p></li>{[credentials[3], ...credentials.slice(0, 3)].map(item => <li key={item.name}><span className="eyebrow">{item.issued}</span><p>{item.name}</p></li>)}</ol></section></div>
-    <ContactCallout/>
-  </div>
+  return (
+    <div className="page">
+      <h1>
+        About <em>me</em>
+      </h1>
+      <p className="deck">
+        I’m Vansh, a Computer Science student at Manipal University Jaipur. I got interested in
+        infrastructure by trying to get the software I wrote on my laptop to run somewhere else.
+      </p>
+      <ProfileLinks />
+      <section className="spread">
+        <h2>
+          Experience &amp; <em>education</em>
+        </h2>
+        <Background />
+      </section>
+      <section className="spread">
+        <h2>
+          Technical <em>stack</em>
+        </h2>
+        <Skills />
+      </section>
+    </div>
+  )
 }
